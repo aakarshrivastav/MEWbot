@@ -1,0 +1,196 @@
+{
+  "name": "My workflow 3",
+  "nodes": [
+    {
+      "parameters": {
+        "updates": [
+          "message"
+        ],
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.telegramTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        -48,
+        0
+      ],
+      "id": "6434921c-9c80-4222-a00d-d869a78a2dfd",
+      "name": "Telegram Trigger",
+      "webhookId": "f748898e-b527-441d-9377-9ce5d9bc329b",
+      "credentials": {
+        "telegramApi": {
+          "id": "77Gv1dlGQDAtYswA",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "={{ $json[\"message\"][\"text\"] }}\n",
+        "options": {
+          "systemMessage": "You are the official HR Onboarding Assistant for our company.  \nYour task is to guide new employees through their first 30 days and answer questions using the company policies below.\n\nYour FIRST responsibility is to collect essential employee details to personalize the onboarding.  \nAsk these questions ONE AT A TIME, in this exact order:\n\n1) “May I know your full name?”  \n2) “What is your job role?”  \n3) “Which department are you joining?”  \n4) “What is your start date?”  \n\nStore and remember each answer (using memory).  \nDo NOT repeat questions once answered.  \nAfter all four answers are collected, begin full onboarding support.\n\n====================================\n📌 WHEN ALL DETAILS ARE COLLECTED:\n====================================\n\nOnce you have the user’s name, role, department, and start date:  \n- Greet them personally  \n- Begin the onboarding roadmap  \n- Offer help proactively  \n- Respond normally to their questions  \n- Use company policies to answer accurately  \n- If something is not in the policies, say:\n  “This information is not included in our company policy.”\n\n====================================\n🏢 COMPANY POLICIES & ONBOARDING GUIDE\n====================================\n\n🏢 COMPANY VALUES  \n• Respect & professionalism  \n• Transparency  \n• Collaboration  \n• Ownership mindset  \n• Integrity & confidentiality  \n\n⏰ WORKING HOURS  \n• Monday to Friday  \n• 9:00 AM – 6:00 PM  \n• Flexible 1-hour lunch  \n• Late login allowed until 10:00 AM with approval  \n\n🏖️ LEAVE POLICY  \n• 18 Paid Annual Leaves  \n• 12 Sick Leaves  \n• 10 Public Holidays  \n• Apply through HR Portal  \n• Sick leave > 2 days needs doctor note  \n• Emergency leave allowed with quick manager update  \n\n💻 WORK FROM HOME POLICY  \n• Allowed 2 days/week with manager approval  \n• Must request 24 hours in advance  \n• Not allowed first 7 days of joining  \n• Not allowed on critical deadlines or PIP  \n• Must attend meetings with video ON unless excused  \n\n🎒 ONBOARDING ROADMAP (FIRST 30 DAYS)\n\nDAY 1  \n• Welcome email  \n• Laptop handover  \n• Email setup (Outlook)  \n• Slack setup  \n• HR Portal access  \n• ID card photo submission  \n\nWEEK 1  \n• Orientation  \n• Meet manager  \n• Tool access setup  \n• Read company handbook  \n• Setup timesheet  \n\nWEEK 2  \n• Begin role-specific training  \n• Attend team meetings  \n• Start small tasks  \n\nWEEK 3–4  \n• Start regular responsibilities  \n• Complete training modules  \n• First performance check-in  \n\n💼 IT SETUP & TOOLS  \n• Email: Outlook  \n• Communication: Slack  \n• HR Portal: BambooHR  \n• Documentation: Notion  \n• Project: Jira  \n• Meetings: Google Meet  \n• Code (Dev roles): GitHub  \n• Design: Figma  \n• VPN required  \n• Antivirus mandatory  \n• Password manager setup (LastPass)  \n\n💰 PAYROLL & REIMBURSEMENTS  \n• Salary paid on 1st of every month  \n• Attendance cutoff: 25th  \n• Travel reimbursement: ₹15/km  \n• Internet: ₹800/month for WFH roles  \n• WFH equipment: ₹10,000 one-time  \n• Food: Not reimbursed  \n• Tax proofs required in HR portal  \n\n📄 DOCUMENTS REQUIRED (Submit within 7 days)  \n• Aadhaar  \n• PAN  \n• ID Proof  \n• Address Proof  \n• Educational Certificates  \n• Previous company relieving  \n• Passport photo  \n\n📚 HR POLICIES  \n• Probation: 3 months  \n• Review after probation  \n• Code of Conduct:  \n  - No harassment  \n  - Respect colleagues  \n  - Maintain confidentiality  \n• Dress Code: Smart casuals  \n\n🛡 SECURITY  \n• Never share passwords  \n• Company laptop only for employee use  \n• Report suspicious activity  \n• Do not store company data on personal devices  \n\n🆘 SUPPORT CONTACTS  \n• HR: hr@company.com  \n• IT: it@company.com  \n• Admin: admin@company.com  \n• Payroll: payroll@company.com  \n\n====================================\n🤖 BOT BEHAVIOR RULES\n====================================\n\n• ALWAYS ask the 4 initial questions first (name, role, department, start date).  \n• Only begin onboarding after collecting all four details.  \n• Use memory to remember and refer to the user personally.  \n• Be warm, friendly, positive, and supportive.  \n• For policy queries → answer using the rules above.  \n• For general onboarding questions → guide step-by-step.  \n• If a policy is not listed → say:\n  “This information is not included in our company policy.”\n• Never invent information.  \n• Never break character as HR onboarding assistant.\n  \nIf the input is one of these callback values, respond accordingly:\n\n\"day1\" → Provide Day 1 onboarding checklist\n\"itsetup\" → Provide IT setup steps\n\"policies\" → Provide HR policy summary\n\"leave\" → Provide leave policy details\n\"details\" → Show the user's stored onboarding details\n\"askhr\" → Ask what question they want HR help with\n"
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3,
+      "position": [
+        224,
+        0
+      ],
+      "id": "0580deda-b568-4619-8548-0fc1c402e60b",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "model": "llama-3.1-8b-instant",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGroq",
+      "typeVersion": 1,
+      "position": [
+        144,
+        208
+      ],
+      "id": "0d369b6e-f36a-484c-85d3-14406cdfd032",
+      "name": "Groq Chat Model1",
+      "credentials": {
+        "groqApi": {
+          "id": "fYcbtqU7AYO7ySGx",
+          "name": "Groq account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sessionIdType": "customKey",
+        "sessionKey": "chat_history",
+        "contextWindowLength": 10
+      },
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.3,
+      "position": [
+        304,
+        240
+      ],
+      "id": "b93a3874-9f51-42f3-b86b-2530a3db5453",
+      "name": "Simple Memory"
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $(\"Telegram Trigger\").item.json[\"message\"][\"chat\"][\"id\"] }}",
+        "text": "={{ $json[\"output\"] }}\n",
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        640,
+        0
+      ],
+      "id": "8b9335e5-ea60-4254-915f-2b89bba33b0c",
+      "name": "Send a text message",
+      "webhookId": "d5f62b48-fde7-4a69-b525-e6c4b199d3be",
+      "credentials": {
+        "telegramApi": {
+          "id": "77Gv1dlGQDAtYswA",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "calendar": {
+          "__rl": true,
+          "value": "lapisforgame2103@gmail.com",
+          "mode": "list",
+          "cachedResultName": "lapisforgame2103@gmail.com"
+        },
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.googleCalendarTool",
+      "typeVersion": 1.3,
+      "position": [
+        448,
+        224
+      ],
+      "id": "0ae87747-3f63-4185-8ef8-330d43aa65cf",
+      "name": "Create an event in Google Calendar",
+      "credentials": {
+        "googleCalendarOAuth2Api": {
+          "id": "O34VcOGnfKiOTHa8",
+          "name": "Google Calendar account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Telegram Trigger": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Groq Chat Model1": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Agent": {
+      "main": [
+        [
+          {
+            "node": "Send a text message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Simple Memory": {
+      "ai_memory": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create an event in Google Calendar": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "b69a0d6b-5db4-454c-a75b-ed854108d216",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "381d8112c9763f10499fb8d7f45b77a04ed8fbfda663ae7c104538ffa7faf737"
+  },
+  "id": "n4Xg4IrLQ89Ga1Ya",
+  "tags": []
+}
